@@ -1,0 +1,25 @@
+flowchart TD
+    %% PawPal+ AI: DRAFT system architecture. Update it as the design settles.
+
+    U[Pet owner] -->|plain-English request<br/>e.g. 'plan today, Rex needs meds at 9'| UI[Streamlit app<br/>app.py]
+    UI --> G1{Input guardrails<br/>validate and sanitize}
+    G1 -->|rejected| UI
+    G1 --> AG[AI planning agent<br/>plan, act, check loop]
+
+    AG -->|retrieve| RAG[(Pet-care knowledge base<br/>RAG retriever)]
+    RAG -->|relevant care facts| AG
+
+    AG -->|tool calls| T[PawPal core tools<br/>pawpal_system.py]
+    T --> O[Owner / Pet / Task]
+    T --> S[Scheduler<br/>build_plan, detect_conflicts]
+    S -->|plan, skipped, conflicts| AG
+
+    AG --> G2{Output guardrails<br/>safety and consistency checks}
+    G2 -->|fails check| AG
+    G2 --> EX[Plan + explanation<br/>with cited sources]
+    EX --> UI
+
+    AG -.-> LOG[(Logs / decision trace)]
+    EVAL[Evaluation harness<br/>pytest + scenario tests] -.->|tests| G1
+    EVAL -.->|tests| AG
+    EVAL -.->|tests| G2
