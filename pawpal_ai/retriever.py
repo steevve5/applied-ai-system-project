@@ -173,6 +173,8 @@ class Retriever:
                     score += query_count * (1 + math.log(counts[term])) * idf
             if chunk.file in wanted_files:
                 score *= 1.5
+            elif wanted_files - {None} and chunk.file in SPECIES_FILES.values():
+                score *= 0.5  # a note about a different species is a weak match
             if chunk.file == "safety.md":
                 score *= 0.8  # safety notes are only for safety questions, not routine tasks
             if score > 0:
