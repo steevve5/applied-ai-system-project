@@ -243,11 +243,15 @@ class Scheduler:
                 )
         return warnings
 
-    def build_plan(self) -> list[Task]:
+    def build_plan(self, respect_set_times: bool = False) -> list[Task]:
         """Choose and order tasks that fit in the owner's available time.
 
         Resets planned/skipped first so calling it again doesn't duplicate tasks,
         and sets each planned task's scheduled_time starting from start_time.
+
+        With respect_set_times=True, tasks that have a set `time` are placed at that
+        time (or right after the task before them, if two overlap), and flexible tasks
+        fill the gaps in priority order. Which tasks fit is decided the same way either way.
         """
         self.planned = []
         self.skipped = []
@@ -256,16 +260,39 @@ class Scheduler:
         time_left = self.owner.available_minutes
         clock = _to_minutes(self.start_time)
 
+        chosen: list[Task] = []
         for task in self.sort_tasks(pending):
             task.scheduled_time = None
             if task.duration_minutes <= time_left:
-                task.scheduled_time = _to_hhmm(clock)
-                clock += task.duration_minutes
                 time_left -= task.duration_minutes
-                self.planned.append(task)
+                chosen.append(task)
             else:
                 self.skipped.append(task)
 
+        if not respect_set_times:
+            for task in chosen:
+                task.scheduled_time = _to_hhmm(clock)
+                clock += task.duration_minutes
+            self.planned = chosen
+            return self.planned
+
+        fixed = self.sort_by_time([task for task in chosen if task.time is not None])
+        flexible = [task for task in chosen if task.time is None]  # already in priority order
+        for anchor in fixed:
+            anchor_start = max(clock, _to_minutes(anchor.time))
+            # Fill the gap before this set-time task with any flexible tasks that fit in it.
+            for task in list(flexible):
+                if clock + task.duration_minutes <= anchor_start:
+                    task.scheduled_time = _to_hhmm(clock)
+                    clock += task.duration_minutes
+                    flexible.remove(task)
+            anchor.scheduled_time = _to_hhmm(anchor_start)
+            clock = anchor_start + anchor.duration_minutes
+        for task in flexible:
+            task.scheduled_time = _to_hhmm(clock)
+            clock += task.duration_minutes
+
+        self.planned = sorted(chosen, key=lambda task: _to_minutes(task.scheduled_time))
         return self.planned
 
     def explain_plan(self) -> str:

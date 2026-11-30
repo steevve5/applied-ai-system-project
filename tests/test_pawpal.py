@@ -328,3 +328,51 @@ def test_invalid_task_input_raises(kwargs):
 
 def test_priority_is_case_insensitive():
     assert Task("Walk", 30, priority="High").priority == "high"
+
+
+# --- build_plan(respect_set_times=True), added for the AI planner ---------------
+
+
+def _one_dog_owner(minutes, *tasks):
+    owner = Owner("Jordan", minutes)
+    pet = Pet("Mochi", "dog")
+    owner.add_pet(pet)
+    for task in tasks:
+        pet.add_task(task)
+    return owner
+
+
+def test_respect_set_times_places_fixed_task_at_its_time():
+    owner = _one_dog_owner(120, Task("Meds", 5, "high", time="09:00"), Task("Walk", 30, "high"))
+    plan = Scheduler(owner, start_time="08:00").build_plan(respect_set_times=True)
+    times = {task.title: task.scheduled_time for task in plan}
+    assert times == {"Walk": "08:00", "Meds": "09:00"}
+
+
+def test_respect_set_times_fills_gap_then_continues_after_fixed_task():
+    owner = _one_dog_owner(
+        120,
+        Task("Meds", 5, "high", time="08:20"),
+        Task("Walk", 30, "high"),
+        Task("Feed", 10, "high"),
+    )
+    plan = Scheduler(owner, start_time="08:00").build_plan(respect_set_times=True)
+    assert [(t.title, t.scheduled_time) for t in plan] == [
+        ("Feed", "08:00"),  # fits the 20-minute gap; the 30-minute walk doesn't
+        ("Meds", "08:20"),
+        ("Walk", "08:25"),
+    ]
+
+
+def test_respect_set_times_pushes_overlapping_fixed_task_back():
+    owner = _one_dog_owner(60, Task("Walk", 30, "high", time="08:00"), Task("Feed", 10, "high", time="08:10"))
+    plan = Scheduler(owner, start_time="08:00").build_plan(respect_set_times=True)
+    assert [(t.title, t.scheduled_time) for t in plan] == [("Walk", "08:00"), ("Feed", "08:30")]
+
+
+def test_respect_set_times_keeps_same_budget_rules():
+    owner = _one_dog_owner(20, Task("Meds", 5, "high", time="09:00"), Task("Walk", 30, "high"))
+    scheduler = Scheduler(owner)
+    scheduler.build_plan(respect_set_times=True)
+    assert [t.title for t in scheduler.planned] == ["Meds"]
+    assert [t.title for t in scheduler.skipped] == ["Walk"]
