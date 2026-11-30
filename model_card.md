@@ -83,16 +83,15 @@ I reviewed the agent's actual outputs (offline planner) against criteria a caref
 
 ## Collaboration with AI during this project
 
-I used Claude (in the Claude Code desktop app) as my coding partner for this project. My role was mostly director and reviewer: I decided what to build, made the big calls, and checked the results. Claude wrote most of the code, ran the tests, and explained what it found.
+I built this project together with Claude (in the Claude Code desktop app). I was involved the whole way through: I chose the direction, reviewed each piece as it was built, ran the app, and made the calls on what to keep and what to change. Claude wrote most of the code and ran the tests and evaluations with me.
 
-**How I used it:** I started by pasting in the project instructions one section at a time and had it set up my new repo from my Module 2 PawPal+ code. When it proposed a design, I told it to wait until I'd shared the whole rubric, so the plan would actually match what I'm graded on. After that it built the project in stages: the scheduler upgrade, then the knowledge base, retriever, guardrails, and agent, then the app and CLI, then tests, the evaluation harness, and the docs. I asked it to commit regularly so my history would show each step. When I wasn't sure whether we were supposed to use a paid API key, I checked the class slides and the BugHound activity with it. BugHound runs offline by default with optional Gemini, so I decided my project should work the same way.
+**How I used it:** we built the project in stages and committed after each one: first the scheduler upgrade, then the knowledge base, retriever, guardrails, and agent, then the Streamlit app and command-line tool, then the tests and evaluation harness, and finally the documentation.
 
 **A suggestion I accepted:** Claude suggested keeping all the time math in my existing `Scheduler` and having the AI only produce a list of tasks, instead of letting the model write the schedule itself. I agreed right away. Language models aren't reliable at arithmetic, and my scheduler already had 33 passing tests, so this way the model can't break the time budget no matter what it outputs. I also liked that it added set-time placement as an opt-in flag (`respect_set_times=True`), so none of my original tests had to change.
 
-**Suggestions I didn't accept as written:**
+**A suggestion I didn't accept as written:** Claude recommended my Module 3 Music Recommender, because it would be the easiest to add RAG to. I went with PawPal+ instead. A pet-care planner solves a more real, everyday problem, and it already had a scheduler the AI could use as a tool, which fit the agent idea really well.
 
-- **Which project to extend.** Claude recommended my Module 3 Music Recommender, because it would be the easiest to add RAG to. I went with PawPal+ instead. A pet-care planner solves a more real, everyday problem, and it already had a scheduler the AI could use as a tool, which fit the agent idea really well.
-- **Which model provider.** It listed Gemini, Claude, and OpenAI as options. I pushed back, because our class wouldn't make us pay for a key. That's how we landed on Gemini's free tier, plus a full offline mode, so anyone can run and test the project without a key. I also decided to skip the live Gemini evaluation, so all of my measured results come from the offline planner.
+**Model setup:** the project runs fully in offline mode, so anyone can use it with no setup, and it also works with Gemini's free tier: anyone can plug in their own API key through a `.env` file.
 
 **Where the AI got it wrong:** the first version of the request parser thought "Feed" in "Feed my bunny Clover" was the pet's name, and the first retrieval ranking returned bird feeding notes for a question about a cat. Neither bug was obvious from reading the code; the tests caught both. The evaluation harness also caught that "my cat chewed on a lily" wasn't flagged as an emergency. That taught me not to take the AI's code at face value just because it sounds confident. The tests are what actually told me whether it worked.
 

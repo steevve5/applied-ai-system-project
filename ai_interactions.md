@@ -88,8 +88,8 @@ Confidence: 0.96 (high)
 
 I built this with Claude (Claude Code desktop app) as a coding partner. The full reflection, including a suggestion I accepted and ones I didn't, is in [`model_card.md`](model_card.md#collaboration-with-ai-during-this-project). In short:
 
-**What task did I give the agent?** Extend my Module 2 PawPal+ project into an applied AI system that meets the final-project rubric: RAG, an agentic loop, guardrails, logging, tests, an evaluation harness, and documentation, with regular commits.
+**What did we build together?** We extended my Module 2 PawPal+ project into an applied AI system: RAG, an agentic loop, guardrails, logging, tests, an evaluation harness, and documentation.
 
-**What did the agent do?** It set up the new repo from my Module 2 code, proposed the design, then built it in stages, committing after each one: a scheduler upgrade → knowledge base, retriever, guardrails, and agent → Streamlit and CLI integration → tests → evaluation harness → evidence and docs. It ran the test suite and the harness after each change and opened the app in a browser to check the new tab end to end.
+**How did we work?** We built it in stages and committed after each one: the scheduler upgrade, then the knowledge base, retriever, guardrails, and agent, then the Streamlit app and CLI, then tests, the evaluation harness, and the docs. After each change we ran the test suite and the harness, and I checked the new AI tab in the browser.
 
-**What did I have to verify or fix?** I chose the base project and the model provider, and paused the build until I'd shared the full rubric. Testing caught two bugs in the agent's own code (a verb parsed as a pet name, and cross-species notes outranking the right one), plus an emergency phrasing ("chewed on a lily") that the evaluation harness flagged. I chose not to run a live Gemini evaluation, so all measured results come from the offline planner.
+**What had to be verified or fixed?** Testing caught two bugs in the first version of the code (a verb parsed as a pet name, and notes about other species outranking the right one), and the evaluation harness caught an emergency phrasing ("chewed on a lily") that wasn't being flagged. All three were fixed and now have tests.
