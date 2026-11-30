@@ -1,0 +1,28 @@
+$ python ask.py --offline --no-rag "I have 60 minutes. Rex is my dog, he needs his meds and a walk."
+
+Planner: offline | RAG: off | Status: ok
+------------------------------------------------------------------------
+Planned 2 of 2 tasks, 30 of 60 minutes, starting 08:00.
+  08:00  Medication for Rex (15 min, high)
+         why: No guideline available, so a generic default was used. Raised to high: medication and feeding can't be skipped.
+  08:15  Walk for Rex (15 min, medium)
+         why: No guideline available, so a generic default was used.
+The agent revised its plan 1 time(s) after checking it.
+Confidence: 0.56 (medium)
+
+
+$ python ask.py --offline "I have 60 minutes. Rex is my dog, he needs his meds and a walk."
+
+Planner: offline | RAG: on | Status: ok
+------------------------------------------------------------------------
+Planned 2 of 2 tasks, 35 of 60 minutes, starting 08:00.
+  08:00  Medication for Rex (5 min, high) [dogs.md > Medication routine]
+         why: Guideline for a dog's meds: about 5 min, high priority.
+  08:05  Walk for Rex (30 min, high) [dogs.md > Exercise and walks]
+         why: Guideline for a dog's walk: about 30 min, high priority.
+Confidence: 0.96 (high)
+
+Sources:
+  [dogs.md > Exercise and walks] Most adult dogs need 30 to 60 minutes of physical activity a day, split into one or more walks. High-energy br...
+  [dogs.md > Medication routine] If a dog is on prescribed medication, give it at the same time every day, exactly as the veterinarian directed...
+

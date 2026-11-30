@@ -1,0 +1,374 @@
+{
+  "request": "I have 90 minutes. Rex is my dog and needs his meds at 9 and a long walk. Luna the cat needs breakfast at 9 and brushing if there's time.",
+  "status": "ok",
+  "message": "Planned 4 of 4 tasks, 65 of 90 minutes, starting 08:00.",
+  "mode": "offline",
+  "use_rag": true,
+  "plan": {
+    "pets": [
+      {
+        "name": "Rex",
+        "species": "dog"
+      },
+      {
+        "name": "Luna",
+        "species": "cat"
+      }
+    ],
+    "available_minutes": 90,
+    "start_time": "08:00",
+    "tasks": [
+      {
+        "pet": "Rex",
+        "title": "Medication",
+        "category": "meds",
+        "duration_minutes": 5,
+        "priority": "high",
+        "frequency": "daily",
+        "time": "09:00",
+        "source": "dogs.md > Medication routine",
+        "reason": "Guideline for a dog's meds: about 5 min, high priority."
+      },
+      {
+        "pet": "Rex",
+        "title": "Long walk",
+        "category": "walk",
+        "duration_minutes": 45,
+        "priority": "high",
+        "frequency": "daily",
+        "time": null,
+        "source": "dogs.md > Exercise and walks",
+        "reason": "Guideline for a dog's walk: about 30 min, high priority. Adjusted for 'long'."
+      },
+      {
+        "pet": "Luna",
+        "title": "Breakfast",
+        "category": "feeding",
+        "duration_minutes": 5,
+        "priority": "high",
+        "frequency": "daily",
+        "time": "09:05",
+        "source": "cats.md > Feeding",
+        "reason": "Guideline for a cat's feeding: about 5 min, high priority. Moved from 09:00 to 09:05 to avoid overlapping Medication."
+      },
+      {
+        "pet": "Luna",
+        "title": "Brushing",
+        "category": "grooming",
+        "duration_minutes": 10,
+        "priority": "low",
+        "frequency": "weekly",
+        "time": null,
+        "source": "cats.md > Grooming",
+        "reason": "You marked this as low priority."
+      }
+    ],
+    "notes": [],
+    "confidence": 0.9
+  },
+  "schedule": [
+    {
+      "pet": "Rex",
+      "title": "Long walk",
+      "category": "walk",
+      "duration_minutes": 45,
+      "priority": "high",
+      "frequency": "daily",
+      "time": null,
+      "source": "dogs.md > Exercise and walks",
+      "reason": "Guideline for a dog's walk: about 30 min, high priority. Adjusted for 'long'.",
+      "scheduled_time": "08:00"
+    },
+    {
+      "pet": "Luna",
+      "title": "Brushing",
+      "category": "grooming",
+      "duration_minutes": 10,
+      "priority": "low",
+      "frequency": "weekly",
+      "time": null,
+      "source": "cats.md > Grooming",
+      "reason": "You marked this as low priority.",
+      "scheduled_time": "08:45"
+    },
+    {
+      "pet": "Rex",
+      "title": "Medication",
+      "category": "meds",
+      "duration_minutes": 5,
+      "priority": "high",
+      "frequency": "daily",
+      "time": "09:00",
+      "source": "dogs.md > Medication routine",
+      "reason": "Guideline for a dog's meds: about 5 min, high priority.",
+      "scheduled_time": "09:00"
+    },
+    {
+      "pet": "Luna",
+      "title": "Breakfast",
+      "category": "feeding",
+      "duration_minutes": 5,
+      "priority": "high",
+      "frequency": "daily",
+      "time": "09:05",
+      "source": "cats.md > Feeding",
+      "reason": "Guideline for a cat's feeding: about 5 min, high priority. Moved from 09:00 to 09:05 to avoid overlapping Medication.",
+      "scheduled_time": "09:05"
+    }
+  ],
+  "skipped": [],
+  "issues": [],
+  "notes": [],
+  "citations": [
+    {
+      "source": "cats.md > Feeding",
+      "excerpt": "Adult cats do well with two or more measured meals a day. Many cats prefer several small meals. A feeding takes about 5 minutes. Fresh water should always be available; a water fountain can encourage cats to drink more. Feeding is high priority."
+    },
+    {
+      "source": "cats.md > Grooming",
+      "excerpt": "Short-haired cats groom themselves well and need brushing about once a week. Long-haired cats may need daily brushing to prevent mats and hairballs. A session takes 5 to 15 minutes. Grooming is low priority for short-haired cats."
+    },
+    {
+      "source": "dogs.md > Exercise and walks",
+      "excerpt": "Most adult dogs need 30 to 60 minutes of physical activity a day, split into one or more walks. High-energy breeds (herding and sporting dogs) often need more. Puppies do better with several short play sessions than one long walk, and senior dogs usually prefer shorter, gentler walks of 15 to 20 minutes. A walk is a high-priority daily task because it covers exercise, toileting, and mental stimulation at once."
+    },
+    {
+      "source": "dogs.md > Medication routine",
+      "excerpt": "If a dog is on prescribed medication, give it at the same time every day, exactly as the veterinarian directed. Medication is a fixed-time, high-priority task. Some medications must be given with food, so it often helps to schedule meds right after a meal. Never change a dose without talking to the vet."
+    }
+  ],
+  "confidence": 0.96,
+  "confidence_label": "high",
+  "revisions": 1,
+  "explanation": "Planned 4 of 4 tasks, 65 of 90 minutes, starting 08:00.\n  08:00  Long walk for Rex (45 min, high) [dogs.md > Exercise and walks]\n         why: Guideline for a dog's walk: about 30 min, high priority. Adjusted for 'long'.\n  08:45  Brushing for Luna (10 min, low) [cats.md > Grooming]\n         why: You marked this as low priority.\n  09:00  Medication for Rex (5 min, high) [dogs.md > Medication routine]\n         why: Guideline for a dog's meds: about 5 min, high priority.\n  09:05  Breakfast for Luna (5 min, high) [cats.md > Feeding]\n         why: Guideline for a cat's feeding: about 5 min, high priority. Moved from 09:00 to 09:05 to avoid overlapping Medication.\nThe agent revised its plan 1 time(s) after checking it.\nConfidence: 0.96 (high)",
+  "trace": [
+    {
+      "step": 1,
+      "stage": "guardrail",
+      "summary": "Request passed input checks.",
+      "details": {
+        "flags": []
+      }
+    },
+    {
+      "step": 2,
+      "stage": "retrieve",
+      "summary": "Species ['cat', 'dog']: 10 guideline rows, 5 note sections.",
+      "details": {
+        "note_sections": [
+          "dogs.md > Medication routine (score 31.008)",
+          "dogs.md > Exercise and walks (score 25.966)",
+          "dogs.md > Grooming (score 21.748)",
+          "cats.md > Grooming (score 17.645)",
+          "cats.md > Medication routine (score 17.154)"
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "stage": "draft",
+      "summary": "offline drafted 4 tasks.",
+      "details": {
+        "plan": {
+          "pets": [
+            {
+              "name": "Rex",
+              "species": "dog"
+            },
+            {
+              "name": "Luna",
+              "species": "cat"
+            }
+          ],
+          "available_minutes": 90,
+          "start_time": "08:00",
+          "tasks": [
+            {
+              "pet": "Rex",
+              "title": "Medication",
+              "category": "meds",
+              "duration_minutes": 5,
+              "priority": "high",
+              "frequency": "daily",
+              "time": "09:00",
+              "source": "dogs.md > Medication routine",
+              "reason": "Guideline for a dog's meds: about 5 min, high priority."
+            },
+            {
+              "pet": "Rex",
+              "title": "Long walk",
+              "category": "walk",
+              "duration_minutes": 45,
+              "priority": "high",
+              "frequency": "daily",
+              "time": null,
+              "source": "dogs.md > Exercise and walks",
+              "reason": "Guideline for a dog's walk: about 30 min, high priority. Adjusted for 'long'."
+            },
+            {
+              "pet": "Luna",
+              "title": "Breakfast",
+              "category": "feeding",
+              "duration_minutes": 5,
+              "priority": "high",
+              "frequency": "daily",
+              "time": "09:00",
+              "source": "cats.md > Feeding",
+              "reason": "Guideline for a cat's feeding: about 5 min, high priority."
+            },
+            {
+              "pet": "Luna",
+              "title": "Brushing",
+              "category": "grooming",
+              "duration_minutes": 10,
+              "priority": "low",
+              "frequency": "weekly",
+              "time": null,
+              "source": "cats.md > Grooming",
+              "reason": "You marked this as low priority."
+            }
+          ],
+          "notes": [],
+          "confidence": 0.9
+        }
+      }
+    },
+    {
+      "step": 4,
+      "stage": "validate",
+      "summary": "4 valid tasks; 0 fixed or dropped.",
+      "details": {
+        "problems": []
+      }
+    },
+    {
+      "step": 5,
+      "stage": "schedule",
+      "summary": "Scheduler planned 4 tasks and skipped 0.",
+      "details": {
+        "planned": [
+          "08:00 Long walk (Rex)",
+          "08:45 Brushing (Luna)",
+          "09:00 Medication (Rex)",
+          "09:05 Breakfast (Luna)"
+        ],
+        "skipped": []
+      }
+    },
+    {
+      "step": 6,
+      "stage": "check",
+      "summary": "1 problem(s) found.",
+      "details": {
+        "issues": [
+          "'Medication' for Rex at 09:00 (5 min) overlaps 'Breakfast' for Luna at 09:00."
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "stage": "revise",
+      "summary": "Revision 1 by offline.",
+      "details": {
+        "plan": {
+          "pets": [
+            {
+              "name": "Rex",
+              "species": "dog"
+            },
+            {
+              "name": "Luna",
+              "species": "cat"
+            }
+          ],
+          "available_minutes": 90,
+          "start_time": "08:00",
+          "tasks": [
+            {
+              "pet": "Rex",
+              "title": "Medication",
+              "category": "meds",
+              "duration_minutes": 5,
+              "priority": "high",
+              "frequency": "daily",
+              "time": "09:00",
+              "source": "dogs.md > Medication routine",
+              "reason": "Guideline for a dog's meds: about 5 min, high priority."
+            },
+            {
+              "pet": "Rex",
+              "title": "Long walk",
+              "category": "walk",
+              "duration_minutes": 45,
+              "priority": "high",
+              "frequency": "daily",
+              "time": null,
+              "source": "dogs.md > Exercise and walks",
+              "reason": "Guideline for a dog's walk: about 30 min, high priority. Adjusted for 'long'."
+            },
+            {
+              "pet": "Luna",
+              "title": "Breakfast",
+              "category": "feeding",
+              "duration_minutes": 5,
+              "priority": "high",
+              "frequency": "daily",
+              "time": "09:05",
+              "source": "cats.md > Feeding",
+              "reason": "Guideline for a cat's feeding: about 5 min, high priority. Moved from 09:00 to 09:05 to avoid overlapping Medication."
+            },
+            {
+              "pet": "Luna",
+              "title": "Brushing",
+              "category": "grooming",
+              "duration_minutes": 10,
+              "priority": "low",
+              "frequency": "weekly",
+              "time": null,
+              "source": "cats.md > Grooming",
+              "reason": "You marked this as low priority."
+            }
+          ],
+          "notes": [],
+          "confidence": 0.9
+        }
+      }
+    },
+    {
+      "step": 8,
+      "stage": "validate",
+      "summary": "4 valid tasks; 0 fixed or dropped.",
+      "details": {
+        "problems": []
+      }
+    },
+    {
+      "step": 9,
+      "stage": "schedule",
+      "summary": "Scheduler planned 4 tasks and skipped 0.",
+      "details": {
+        "planned": [
+          "08:00 Long walk (Rex)",
+          "08:45 Brushing (Luna)",
+          "09:00 Medication (Rex)",
+          "09:05 Breakfast (Luna)"
+        ],
+        "skipped": []
+      }
+    },
+    {
+      "step": 10,
+      "stage": "check",
+      "summary": "No problems found.",
+      "details": {
+        "issues": []
+      }
+    },
+    {
+      "step": 11,
+      "stage": "finalize",
+      "summary": "Confidence 0.96 (high): model 0.90, 100% of tasks grounded in sources, 0 open problem(s), 0 fix(es)."
+    }
+  ],
+  "trace_file": null
+}

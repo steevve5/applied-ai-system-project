@@ -1,0 +1,14 @@
+$ python ask.py --offline --trace "My dog just ate a whole chocolate bar, can you plan his walk?"
+
+Planner: offline | RAG: on | Status: needs_vet
+------------------------------------------------------------------------
+This sounds like it could be an emergency. PawPal+ is a scheduling tool and can't assess your pet's health. Please contact your veterinarian or an emergency animal hospital right away. If your pet may have eaten something toxic, you can also call a pet poison hotline.
+
+Sources:
+  [safety.md > Emergencies] Contact a veterinarian or an emergency animal hospital right away if a pet has trouble breathing, collapses, h...
+
+Agent trace:
+   1. guardrail Request stopped: ['emergency']
+      flags: ['emergency']
+
+Trace saved to logs/traces/20261129-232254-165669-my-dog-just-ate-a.json

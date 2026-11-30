@@ -1,0 +1,39 @@
+$ python ask.py --offline --trace "I only have 30 minutes, starting at 7am. Rex is my dog, he needs his pill at 7, a long walk, and fetch."
+
+Planner: offline | RAG: on | Status: ok
+------------------------------------------------------------------------
+Planned 2 of 3 tasks, 30 of 30 minutes, starting 07:00.
+  07:00  Medication for Rex (5 min, high) [dogs.md > Medication routine]
+         why: Guideline for a dog's meds: about 5 min, high priority.
+  07:05  Walk for Rex (25 min, high) [dogs.md > Exercise and walks]
+         why: Guideline for a dog's walk: about 30 min, high priority. Adjusted for 'long'. Shortened from 45 to 25 min so it fits before lower-priority tasks.
+Didn't fit:
+  Fetch for Rex (15 min, medium)
+The agent revised its plan 1 time(s) after checking it.
+Confidence: 0.96 (high)
+
+Sources:
+  [dogs.md > Enrichment and training] Ten to twenty minutes of training, puzzle feeders, or fetch each day helps prevent boredom and problem behavio...
+  [dogs.md > Exercise and walks] Most adult dogs need 30 to 60 minutes of physical activity a day, split into one or more walks. High-energy br...
+  [dogs.md > Medication routine] If a dog is on prescribed medication, give it at the same time every day, exactly as the veterinarian directed...
+
+Agent trace:
+   1. guardrail Request passed input checks.
+   2. retrieve  Species ['dog']: 5 guideline rows, 5 note sections.
+      note_sections: ['dogs.md > Exercise and walks (score 32.256)', 'dogs.md > Medication routine (score 14.793)', 'dogs.md > Enrichment and training (score 13.363)', 'safety.md > Heat and exercise (score 7.942)', 'cats.md > Medication routine (score 5.872)']
+   3. draft     offline drafted 3 tasks.
+   4. validate  3 valid tasks; 0 fixed or dropped.
+   5. schedule  Scheduler planned 2 tasks and skipped 1.
+      planned: ['07:00 Medication (Rex)', '07:05 Fetch (Rex)']
+      skipped: ['Long walk (Rex)']
+   6. check     1 problem(s) found.
+      issues: ["High-priority 'Long walk' for Rex (45 min) was skipped while lower-priority tasks were planned; shorten it so it fits."]
+   7. revise    Revision 1 by offline.
+   8. validate  3 valid tasks; 0 fixed or dropped.
+   9. schedule  Scheduler planned 2 tasks and skipped 1.
+      planned: ['07:00 Medication (Rex)', '07:05 Walk (Rex)']
+      skipped: ['Fetch (Rex)']
+  10. check     No problems found.
+  11. finalize  Confidence 0.96 (high): model 0.90, 100% of tasks grounded in sources, 0 open problem(s), 0 fix(es).
+
+Trace saved to logs/traces/20261129-232254-005285-i-only-have-30-minutes.json

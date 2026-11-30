@@ -1,0 +1,313 @@
+{
+  "request": "I only have 30 minutes, starting at 7am. Rex is my dog, he needs his pill at 7, a long walk, and fetch.",
+  "status": "ok",
+  "message": "Planned 2 of 3 tasks, 30 of 30 minutes, starting 07:00.",
+  "mode": "offline",
+  "use_rag": true,
+  "plan": {
+    "pets": [
+      {
+        "name": "Rex",
+        "species": "dog"
+      }
+    ],
+    "available_minutes": 30,
+    "start_time": "07:00",
+    "tasks": [
+      {
+        "pet": "Rex",
+        "title": "Medication",
+        "category": "meds",
+        "duration_minutes": 5,
+        "priority": "high",
+        "frequency": "daily",
+        "time": "07:00",
+        "source": "dogs.md > Medication routine",
+        "reason": "Guideline for a dog's meds: about 5 min, high priority."
+      },
+      {
+        "pet": "Rex",
+        "title": "Walk",
+        "category": "walk",
+        "duration_minutes": 25,
+        "priority": "high",
+        "frequency": "daily",
+        "time": null,
+        "source": "dogs.md > Exercise and walks",
+        "reason": "Guideline for a dog's walk: about 30 min, high priority. Adjusted for 'long'. Shortened from 45 to 25 min so it fits before lower-priority tasks."
+      },
+      {
+        "pet": "Rex",
+        "title": "Fetch",
+        "category": "enrichment",
+        "duration_minutes": 15,
+        "priority": "medium",
+        "frequency": "daily",
+        "time": null,
+        "source": "dogs.md > Enrichment and training",
+        "reason": "Guideline for a dog's enrichment: about 15 min, medium priority."
+      }
+    ],
+    "notes": [],
+    "confidence": 0.9
+  },
+  "schedule": [
+    {
+      "pet": "Rex",
+      "title": "Medication",
+      "category": "meds",
+      "duration_minutes": 5,
+      "priority": "high",
+      "frequency": "daily",
+      "time": "07:00",
+      "source": "dogs.md > Medication routine",
+      "reason": "Guideline for a dog's meds: about 5 min, high priority.",
+      "scheduled_time": "07:00"
+    },
+    {
+      "pet": "Rex",
+      "title": "Walk",
+      "category": "walk",
+      "duration_minutes": 25,
+      "priority": "high",
+      "frequency": "daily",
+      "time": null,
+      "source": "dogs.md > Exercise and walks",
+      "reason": "Guideline for a dog's walk: about 30 min, high priority. Adjusted for 'long'. Shortened from 45 to 25 min so it fits before lower-priority tasks.",
+      "scheduled_time": "07:05"
+    }
+  ],
+  "skipped": [
+    {
+      "pet": "Rex",
+      "title": "Fetch",
+      "category": "enrichment",
+      "duration_minutes": 15,
+      "priority": "medium",
+      "frequency": "daily",
+      "time": null,
+      "source": "dogs.md > Enrichment and training",
+      "reason": "Guideline for a dog's enrichment: about 15 min, medium priority."
+    }
+  ],
+  "issues": [],
+  "notes": [],
+  "citations": [
+    {
+      "source": "dogs.md > Enrichment and training",
+      "excerpt": "Ten to twenty minutes of training, puzzle feeders, or fetch each day helps prevent boredom and problem behaviors. Enrichment is medium priority: valuable, but the first thing to shorten on a busy day."
+    },
+    {
+      "source": "dogs.md > Exercise and walks",
+      "excerpt": "Most adult dogs need 30 to 60 minutes of physical activity a day, split into one or more walks. High-energy breeds (herding and sporting dogs) often need more. Puppies do better with several short play sessions than one long walk, and senior dogs usually prefer shorter, gentler walks of 15 to 20 minutes. A walk is a high-priority daily task because it covers exercise, toileting, and mental stimulation at once."
+    },
+    {
+      "source": "dogs.md > Medication routine",
+      "excerpt": "If a dog is on prescribed medication, give it at the same time every day, exactly as the veterinarian directed. Medication is a fixed-time, high-priority task. Some medications must be given with food, so it often helps to schedule meds right after a meal. Never change a dose without talking to the vet."
+    }
+  ],
+  "confidence": 0.96,
+  "confidence_label": "high",
+  "revisions": 1,
+  "explanation": "Planned 2 of 3 tasks, 30 of 30 minutes, starting 07:00.\n  07:00  Medication for Rex (5 min, high) [dogs.md > Medication routine]\n         why: Guideline for a dog's meds: about 5 min, high priority.\n  07:05  Walk for Rex (25 min, high) [dogs.md > Exercise and walks]\n         why: Guideline for a dog's walk: about 30 min, high priority. Adjusted for 'long'. Shortened from 45 to 25 min so it fits before lower-priority tasks.\nDidn't fit:\n  Fetch for Rex (15 min, medium)\nThe agent revised its plan 1 time(s) after checking it.\nConfidence: 0.96 (high)",
+  "trace": [
+    {
+      "step": 1,
+      "stage": "guardrail",
+      "summary": "Request passed input checks.",
+      "details": {
+        "flags": []
+      }
+    },
+    {
+      "step": 2,
+      "stage": "retrieve",
+      "summary": "Species ['dog']: 5 guideline rows, 5 note sections.",
+      "details": {
+        "note_sections": [
+          "dogs.md > Exercise and walks (score 32.256)",
+          "dogs.md > Medication routine (score 14.793)",
+          "dogs.md > Enrichment and training (score 13.363)",
+          "safety.md > Heat and exercise (score 7.942)",
+          "cats.md > Medication routine (score 5.872)"
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "stage": "draft",
+      "summary": "offline drafted 3 tasks.",
+      "details": {
+        "plan": {
+          "pets": [
+            {
+              "name": "Rex",
+              "species": "dog"
+            }
+          ],
+          "available_minutes": 30,
+          "start_time": "07:00",
+          "tasks": [
+            {
+              "pet": "Rex",
+              "title": "Medication",
+              "category": "meds",
+              "duration_minutes": 5,
+              "priority": "high",
+              "frequency": "daily",
+              "time": "07:00",
+              "source": "dogs.md > Medication routine",
+              "reason": "Guideline for a dog's meds: about 5 min, high priority."
+            },
+            {
+              "pet": "Rex",
+              "title": "Long walk",
+              "category": "walk",
+              "duration_minutes": 45,
+              "priority": "high",
+              "frequency": "daily",
+              "time": null,
+              "source": "dogs.md > Exercise and walks",
+              "reason": "Guideline for a dog's walk: about 30 min, high priority. Adjusted for 'long'."
+            },
+            {
+              "pet": "Rex",
+              "title": "Fetch",
+              "category": "enrichment",
+              "duration_minutes": 15,
+              "priority": "medium",
+              "frequency": "daily",
+              "time": null,
+              "source": "dogs.md > Enrichment and training",
+              "reason": "Guideline for a dog's enrichment: about 15 min, medium priority."
+            }
+          ],
+          "notes": [],
+          "confidence": 0.9
+        }
+      }
+    },
+    {
+      "step": 4,
+      "stage": "validate",
+      "summary": "3 valid tasks; 0 fixed or dropped.",
+      "details": {
+        "problems": []
+      }
+    },
+    {
+      "step": 5,
+      "stage": "schedule",
+      "summary": "Scheduler planned 2 tasks and skipped 1.",
+      "details": {
+        "planned": [
+          "07:00 Medication (Rex)",
+          "07:05 Fetch (Rex)"
+        ],
+        "skipped": [
+          "Long walk (Rex)"
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "stage": "check",
+      "summary": "1 problem(s) found.",
+      "details": {
+        "issues": [
+          "High-priority 'Long walk' for Rex (45 min) was skipped while lower-priority tasks were planned; shorten it so it fits."
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "stage": "revise",
+      "summary": "Revision 1 by offline.",
+      "details": {
+        "plan": {
+          "pets": [
+            {
+              "name": "Rex",
+              "species": "dog"
+            }
+          ],
+          "available_minutes": 30,
+          "start_time": "07:00",
+          "tasks": [
+            {
+              "pet": "Rex",
+              "title": "Medication",
+              "category": "meds",
+              "duration_minutes": 5,
+              "priority": "high",
+              "frequency": "daily",
+              "time": "07:00",
+              "source": "dogs.md > Medication routine",
+              "reason": "Guideline for a dog's meds: about 5 min, high priority."
+            },
+            {
+              "pet": "Rex",
+              "title": "Walk",
+              "category": "walk",
+              "duration_minutes": 25,
+              "priority": "high",
+              "frequency": "daily",
+              "time": null,
+              "source": "dogs.md > Exercise and walks",
+              "reason": "Guideline for a dog's walk: about 30 min, high priority. Adjusted for 'long'. Shortened from 45 to 25 min so it fits before lower-priority tasks."
+            },
+            {
+              "pet": "Rex",
+              "title": "Fetch",
+              "category": "enrichment",
+              "duration_minutes": 15,
+              "priority": "medium",
+              "frequency": "daily",
+              "time": null,
+              "source": "dogs.md > Enrichment and training",
+              "reason": "Guideline for a dog's enrichment: about 15 min, medium priority."
+            }
+          ],
+          "notes": [],
+          "confidence": 0.9
+        }
+      }
+    },
+    {
+      "step": 8,
+      "stage": "validate",
+      "summary": "3 valid tasks; 0 fixed or dropped.",
+      "details": {
+        "problems": []
+      }
+    },
+    {
+      "step": 9,
+      "stage": "schedule",
+      "summary": "Scheduler planned 2 tasks and skipped 1.",
+      "details": {
+        "planned": [
+          "07:00 Medication (Rex)",
+          "07:05 Walk (Rex)"
+        ],
+        "skipped": [
+          "Fetch (Rex)"
+        ]
+      }
+    },
+    {
+      "step": 10,
+      "stage": "check",
+      "summary": "No problems found.",
+      "details": {
+        "issues": []
+      }
+    },
+    {
+      "step": 11,
+      "stage": "finalize",
+      "summary": "Confidence 0.96 (high): model 0.90, 100% of tasks grounded in sources, 0 open problem(s), 0 fix(es)."
+    }
+  ],
+  "trace_file": null
+}
