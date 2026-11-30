@@ -140,6 +140,10 @@ class CareAgent:
                 issues.append({"code": "skipped_essential", "task": index,
                                "message": f"'{tasks[index]['title']}' for {tasks[index]['pet']} didn't fit in {plan['available_minutes']} minutes, "
                                           "but essential care can't be skipped."})
+            elif tasks[index]["priority"] == "high" and any(t.priority_rank() < 3 for t in scheduler.planned):
+                issues.append({"code": "skipped_high", "task": index,
+                               "message": f"High-priority '{tasks[index]['title']}' for {tasks[index]['pet']} ({tasks[index]['duration_minutes']} min) "
+                                          "was skipped while lower-priority tasks were planned; shorten it so it fits."})
         return issues
 
     @staticmethod

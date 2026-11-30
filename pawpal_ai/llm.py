@@ -87,6 +87,16 @@ class OfflineClient:
                 old = mover["time"]
                 mover["time"] = f"{(end // 60) % 24:02d}:{end % 60:02d}"
                 mover["reason"] += f" Moved from {old} to {mover['time']} to avoid overlapping {anchor['title']}."
+            elif issue["code"] == "skipped_high":
+                # Shorten the skipped task to what's left after the other high-priority tasks.
+                task = tasks[issue["task"]]
+                others = sum(t["duration_minutes"] for t in tasks if t is not task and t["priority"] == "high")
+                room = (plan["available_minutes"] - others) // 5 * 5
+                if 10 <= room < task["duration_minutes"]:
+                    old = task["duration_minutes"]
+                    task["duration_minutes"] = room
+                    task["title"] = re.sub(r"^Long (\w)", lambda m: m.group(1).upper(), task["title"])
+                    task["reason"] += f" Shortened from {old} to {room} min so it fits before lower-priority tasks."
             elif issue["code"] == "skipped_essential":
                 # Make room: halve the longest flexible task that isn't essential (not below 5 minutes).
                 flexible = [t for t in tasks if t["category"] not in ("meds", "feeding") and t["duration_minutes"] > 5]

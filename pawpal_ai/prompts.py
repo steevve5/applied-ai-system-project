@@ -107,6 +107,7 @@ def build_revise_prompt(request: str, context: dict, plan: dict, issues: list[di
         f"YOUR PREVIOUS PLAN:\n{json.dumps(plan)}",
         "THE SCHEDULER FOUND THESE PROBLEMS:\n" + problems,
         "Fix only these problems (for a time conflict, move the less important task's time so they don't overlap; "
-        "for a skipped essential task, shorten or lower lower-priority tasks so it fits). Keep everything else the "
+        "for a skipped essential task, shorten or lower lower-priority tasks so it fits; for a skipped high-priority "
+        "task, shorten it to fit the remaining time). Keep everything else the "
         "same and return the full corrected JSON plan.",
     ])
