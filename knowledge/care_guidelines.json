@@ -1,0 +1,36 @@
+{
+  "_about": "Structured default care settings per species and task category. The retriever uses this as a second data source next to the Markdown notes. minutes = typical length of one session; source = the note section that backs it up.",
+  "dog": {
+    "walk":       {"minutes": 30, "priority": "high",   "frequency": "daily",  "source": "dogs.md > Exercise and walks"},
+    "feeding":    {"minutes": 10, "priority": "high",   "frequency": "daily",  "source": "dogs.md > Feeding"},
+    "meds":       {"minutes": 5,  "priority": "high",   "frequency": "daily",  "source": "dogs.md > Medication routine"},
+    "grooming":   {"minutes": 15, "priority": "low",    "frequency": "weekly", "source": "dogs.md > Grooming"},
+    "enrichment": {"minutes": 15, "priority": "medium", "frequency": "daily",  "source": "dogs.md > Enrichment and training"}
+  },
+  "cat": {
+    "feeding":    {"minutes": 5,  "priority": "high",   "frequency": "daily",  "source": "cats.md > Feeding"},
+    "litter":     {"minutes": 5,  "priority": "high",   "frequency": "daily",  "source": "cats.md > Litter box"},
+    "meds":       {"minutes": 5,  "priority": "high",   "frequency": "daily",  "source": "cats.md > Medication routine"},
+    "enrichment": {"minutes": 15, "priority": "medium", "frequency": "daily",  "source": "cats.md > Play and enrichment"},
+    "grooming":   {"minutes": 10, "priority": "low",    "frequency": "weekly", "source": "cats.md > Grooming"}
+  },
+  "rabbit": {
+    "feeding":    {"minutes": 10, "priority": "high",   "frequency": "daily",  "source": "small_pets.md > Rabbit feeding"},
+    "walk":       {"minutes": 30, "priority": "high",   "frequency": "daily",  "source": "small_pets.md > Rabbit exercise"},
+    "enrichment": {"minutes": 30, "priority": "high",   "frequency": "daily",  "source": "small_pets.md > Rabbit exercise"},
+    "cleaning":   {"minutes": 10, "priority": "medium", "frequency": "daily",  "source": "small_pets.md > Cage cleaning"}
+  },
+  "guinea pig": {
+    "feeding":    {"minutes": 10, "priority": "high",   "frequency": "daily",  "source": "small_pets.md > Guinea pig care"},
+    "cleaning":   {"minutes": 10, "priority": "medium", "frequency": "daily",  "source": "small_pets.md > Cage cleaning"}
+  },
+  "hamster": {
+    "feeding":    {"minutes": 5,  "priority": "high",   "frequency": "daily",  "source": "small_pets.md > Hamster care"},
+    "cleaning":   {"minutes": 10, "priority": "medium", "frequency": "daily",  "source": "small_pets.md > Cage cleaning"}
+  },
+  "bird": {
+    "feeding":    {"minutes": 10, "priority": "high",   "frequency": "daily",  "source": "birds.md > Feeding"},
+    "enrichment": {"minutes": 20, "priority": "medium", "frequency": "daily",  "source": "birds.md > Out-of-cage time and enrichment"},
+    "cleaning":   {"minutes": 5,  "priority": "medium", "frequency": "daily",  "source": "birds.md > Cage cleaning"}
+  }
+}
