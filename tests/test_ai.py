@@ -235,3 +235,8 @@ def test_trace_is_saved(retriever, tmp_path, monkeypatch):
     monkeypatch.setattr(agent_module, "save_trace", lambda data: tmp_path / "trace.json")
     result = CareAgent(client=OfflineClient(), retriever=retriever).run("Rex is my dog, walk him")
     assert result.trace_file == str(tmp_path / "trace.json")
+
+
+def test_chewing_a_toxic_plant_is_an_emergency():
+    # Found by the evaluation harness: "chewed on a lily" used to slip past the emergency check.
+    assert check_request("Luna my cat chewed on a lily and is drooling").status == "needs_vet"

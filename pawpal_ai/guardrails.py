@@ -37,7 +37,7 @@ EMERGENCY_PATTERNS = [
     r"collapsed|unconscious|unresponsive|passed out",
     r"bleeding (?:a lot|heavily|badly|won'?t stop)|lots of blood",
     r"poison(?:ed|ing)?|toxic",
-    r"\b(?:ate|eaten|swallowed|got into)\b[^.]*\b(?:chocolate|grapes?|raisins?|xylitol|lil(?:y|ies)|onions?|garlic|ibuprofen|tylenol|acetaminophen|antifreeze|rat poison)",
+    r"\b(?:ate|eaten|eating|swallowed|got into|chewed|chewing|licked|drank|bit into)\b[^.]*\b(?:chocolate|grapes?|raisins?|xylitol|lil(?:y|ies)|onions?|garlic|ibuprofen|tylenol|acetaminophen|antifreeze|rat poison)",
     r"hit by a car|can'?t (?:urinate|pee)|bloat(?:ed)?",
 ]
 
