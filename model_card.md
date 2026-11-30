@@ -1,6 +1,5 @@
 # Model Card: PawPal+ AI Care Assistant
 
-> **Note to self before submitting:** the sections below are a draft written from what actually happened while I built this project with an AI assistant. Read each one and rewrite anything that doesn't match my own experience or opinion; this reflection is graded, and it should be in my own words.
 
 ## Overview
 
@@ -75,7 +74,7 @@ I reviewed the agent's actual outputs (offline planner) against criteria a caref
 
 ## What surprised me while testing
 
-1. **The bugs came from the test inputs, not the code.** The retrieval bug (bird feeding notes ranking above cat feeding notes for a cat question) and the emergency gap ("chewed on a lily" not counting as eating something toxic) only showed up when I wrote tests in realistic owner language. Both pieces of code looked fine when I read them.
+1. **The bugs showed up from realistic test inputs, not from reading the code.** The retrieval bug (bird feeding notes ranking above cat feeding notes for a cat question) and the emergency gap ("chewed on a lily" not counting as eating something toxic) only showed up when I wrote tests in realistic owner language. Both pieces of code looked fine when I read them.
 2. **"Looks fine" isn't "is right".** With RAG turned off, the planner still produced tidy, confident-looking schedules. Nothing looked broken until the harness checked the walk lengths against the guidelines. Without the comparison, I would have assumed retrieval barely mattered.
 3. **The self-check loop matters even without RAG.** With retrieval off, the agent revised its plans 8 times (vs 3 with RAG), mostly raising medication to high priority. The hard-coded check rules acted as a safety net when the knowledge was missing.
 4. **Safety rules can overrule the owner.** When the owner said "meds if there's time", the system still made meds high priority. I think that's the right call, but it's a real design question about who gets the final say.
@@ -84,18 +83,18 @@ I reviewed the agent's actual outputs (offline planner) against criteria a caref
 
 ## Collaboration with AI during this project
 
-I built this project with an AI coding assistant (Claude, in the Claude Code desktop app). I described the assignment and made the decisions; the assistant proposed designs, wrote most of the code, ran the tests, and reported results back to me.
+I used Claude (in the Claude Code desktop app) as my coding partner for this project. My role was mostly director and reviewer: I decided what to build, made the big calls, and checked the results. Claude wrote most of the code, ran the tests, and explained what it found.
 
-**How I used it:** to set up the repository (cloning my Module 2 project into a new repo), to propose an architecture that met the rubric, to write the retriever, agent, guardrails, tests, and evaluation harness, and to draft documentation. I reviewed the plan before it built anything, chose the base project and the model provider, and asked it to commit regularly so my history shows the work in stages.
+**How I used it:** I started by pasting in the project instructions one section at a time and had it set up my new repo from my Module 2 PawPal+ code. When it proposed a design, I told it to wait until I'd shared the whole rubric, so the plan would actually match what I'm graded on. After that it built the project in stages: the scheduler upgrade, then the knowledge base, retriever, guardrails, and agent, then the app and CLI, then tests, the evaluation harness, and the docs. I asked it to commit regularly so my history would show each step. When I wasn't sure whether we were supposed to use a paid API key, I checked the class slides and the BugHound activity with it. BugHound runs offline by default with optional Gemini, so I decided my project should work the same way.
 
-**A suggestion I accepted:** keep all time math in the existing PawPal+ `Scheduler`, and have the AI produce only a task list, instead of letting the model write the schedule directly. I accepted it because language models are unreliable at arithmetic, and my scheduler already had 33 passing tests. That made the time budget impossible for the model to break. The related suggestion to add set-time placement as an *opt-in* flag (`respect_set_times=True`) also kept all my original tests passing unchanged.
+**A suggestion I accepted:** Claude suggested keeping all the time math in my existing `Scheduler` and having the AI only produce a list of tasks, instead of letting the model write the schedule itself. I agreed right away. Language models aren't reliable at arithmetic, and my scheduler already had 33 passing tests, so this way the model can't break the time budget no matter what it outputs. I also liked that it added set-time placement as an opt-in flag (`respect_set_times=True`), so none of my original tests had to change.
 
-**Suggestions I did not accept as written:**
+**Suggestions I didn't accept as written:**
 
-- **Which project to extend.** The assistant recommended my Module 3 Music Recommender as the easiest to extend with RAG. I chose PawPal+ instead, because a pet-care planner is a more practical, meaningful problem, and it already had a scheduler the AI could use as a tool.
-- **Which model provider.** It first listed Gemini, Claude, and OpenAI as options. I pushed back that our class shouldn't need a paid key. That led to Gemini's free tier, plus an offline planner so the whole project runs and tests with no key at all. That change ended up making the project far more reproducible.
+- **Which project to extend.** Claude recommended my Module 3 Music Recommender, because it would be the easiest to add RAG to. I went with PawPal+ instead. A pet-care planner solves a more real, everyday problem, and it already had a scheduler the AI could use as a tool, which fit the agent idea really well.
+- **Which model provider.** It listed Gemini, Claude, and OpenAI as options. I pushed back, because our class wouldn't make us pay for a key. That's how we landed on Gemini's free tier, plus a full offline mode, so anyone can run and test the project without a key. I also decided to skip the live Gemini evaluation, so all of my measured results come from the offline planner.
 
-**Where the AI was wrong or needed correction:** its first version of the request parser treated "Feed" in "Feed my bunny Clover" as a pet's name, and its first retrieval ranking returned bird notes for a cat question. Both were caught by testing, not by reading the code. That's why I trust the test suite and evaluation harness more than the assistant's own confidence.
+**Where the AI got it wrong:** the first version of the request parser thought "Feed" in "Feed my bunny Clover" was the pet's name, and the first retrieval ranking returned bird feeding notes for a question about a cat. Neither bug was obvious from reading the code; the tests caught both. The evaluation harness also caught that "my cat chewed on a lily" wasn't flagged as an emergency. That taught me not to take the AI's code at face value just because it sounds confident. The tests are what actually told me whether it worked.
 
 ---
 
