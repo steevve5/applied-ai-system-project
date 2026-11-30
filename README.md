@@ -249,7 +249,7 @@ PawPal+ can only help plan pet care. Please describe your pets and their tasks.
 
 **What didn't work, or isn't proven yet:**
 
-- **The live Gemini path isn't benchmarked yet.** It needs an API key. Run `python evals/run_eval.py --live` once you have one; until then, all numbers above come from the offline planner.
+- **The live Gemini path is not benchmarked.** All numbers above come from the offline planner, which is the reproducible mode anyone can run without a key. Gemini mode uses the same guardrails, validation, and check loop, and can be scored with `python evals/run_eval.py --live` using a free key.
 - **The offline parser is brittle.** "important!" at the end of a sentence isn't attached to the task, because it splits at the `!`. Unusual phrasings like "give Rex his tablet twice" produce one task, not two.
 - **Plans that run past midnight** still wrap around to "00:00" (a limitation carried over from the original project).
 
@@ -265,7 +265,7 @@ Full results: [`evals/results/offline_rag_comparison.md`](evals/results/offline_
 |---|---|---|
 | **RAG enhancement** (custom documents + multiple sources) | A hand-written pet-care knowledge base (5 Markdown files, about 25 sections) plus a structured JSON guideline table. The retriever combines both, boosts the right species, and every task cites its source. | The before/after comparison above, [`evidence/sample_4_rag_before_after.txt`](evidence/sample_4_rag_before_after.txt), [`evals/results/offline_rag_comparison.md`](evals/results/offline_rag_comparison.md) |
 | **Agentic workflow enhancement** | A multi-step chain (guardrail → retrieve → draft → validate → schedule → check → revise → finalize) with tool use (the scheduler) and self-correction. Every step is saved as a JSON trace. | [`ai_interactions.md`](ai_interactions.md), [`evidence/traces/`](evidence/traces/) |
-| **Specialization (few-shot)** | A narrow system prompt plus two few-shot examples that pin Gemini to the exact JSON shape, the house style, and the citation format. `--compare-few-shot` measures with vs without them. | Run `python evals/run_eval.py --live --compare-few-shot` (needs a free Gemini key; results are not yet recorded) |
+| **Specialization (few-shot)** | A narrow system prompt plus two few-shot examples that pin Gemini to the exact JSON shape, the house style, and the citation format. `--compare-few-shot` measures with vs without them. | Built but not measured: the comparison runs with `python evals/run_eval.py --live --compare-few-shot` and needs a Gemini key |
 | **Test harness** | `evals/run_eval.py`: 14 scenarios, 49 checks, pass/fail per scenario, confidence, revisions, citation rate, and side-by-side comparisons, saved as Markdown. | [`evals/results/`](evals/results/) |
 
 ---

@@ -24,7 +24,7 @@
 - **It assumes the owner's day.** A bare "at 6" is read as 6 p.m. (hours 1–6 without am/pm are assumed to be p.m.). That is right for "dinner at 6" and wrong for an early riser's "walk at 6".
 - **Emergency detection is keyword-based.** It catches common phrasings ("ate chocolate", "having a seizure", "chewed on a lily"), but it can miss unusual wording and it can fire falsely ("keep toxic plants away" triggers the vet message). I chose false alarms over missed emergencies.
 - **The confidence score is a heuristic, not a probability.** It combines the model's self-rating, the share of tasks backed by a source, and penalties for unresolved problems. It's useful for comparing runs, but 0.96 does **not** mean "96% chance this is right".
-- **Live Gemini behavior isn't measured yet.** All the numbers below come from the offline planner. Gemini may phrase things differently, invent tasks, or ignore the JSON format. The validation and check steps are designed to catch that, but I haven't measured it on the full scenario set.
+- **Live Gemini behavior isn't measured.** All the numbers below come from the offline planner. Gemini may phrase things differently, invent tasks, or ignore the JSON format. The validation and check steps are designed to catch that, but I haven't measured it on the full scenario set.
 
 ---
 
@@ -101,7 +101,7 @@ I built this project with an AI coding assistant (Claude, in the Claude Code des
 
 ## Future improvements
 
-- Run and record the live Gemini evaluation (`--live`, `--compare-few-shot`) and compare it with the offline planner.
+- Run the live Gemini evaluation (`--live`, `--compare-few-shot`) and compare it with the offline planner.
 - Use embedding-based retrieval if the knowledge base grows past a few dozen sections.
 - Let owners record breed, age, and health notes so the guidelines can adjust (senior dogs, long-haired cats).
 - Make it clearer in the UI when a safety rule overrides the owner's wording.
