@@ -1,25 +1,47 @@
 flowchart TD
-    %% PawPal+ AI: DRAFT system architecture. Update it as the design settles.
+    %% PawPal+ AI Care Assistant: system architecture (matches pawpal_ai/ as built)
 
-    U[Pet owner] -->|plain-English request<br/>e.g. 'plan today, Rex needs meds at 9'| UI[Streamlit app<br/>app.py]
-    UI --> G1{Input guardrails<br/>validate and sanitize}
+    U(["👤 Pet owner"]) -->|"plain-English request<br/>'Rex needs meds at 9 and a long walk…'"| UI["Streamlit app (app.py)<br/>or CLI (ask.py)"]
+
+    subgraph AGENT["CareAgent (pawpal_ai/agent.py)"]
+        direction TB
+        G1{"Input guardrails<br/>empty · too long · prompt injection"}
+        EM{"Emergency check<br/>toxins · seizures · bleeding"}
+        R["Retriever (retriever.py)<br/>TF-IDF over note sections<br/>+ species guideline lookup"]
+        D["Draft plan<br/>Gemini (JSON mode, few-shot)<br/>or offline rule-based planner"]
+        V["Validate (guardrails.py)<br/>fix types · drop bad tasks<br/>remove made-up citations"]
+        S["Act: PawPal+ Scheduler<br/>(pawpal_system.py)<br/>build_plan(respect_set_times)"]
+        C{"Check plan<br/>time conflicts? meds/feeding not high?<br/>essential or high task skipped?"}
+        RV["Revise plan<br/>(model gets the problem list)"]
+        F["Finalize<br/>filter dose advice · confidence score<br/>explanation with citations"]
+
+        G1 -->|ok| EM
+        EM -->|ok| R
+        R -->|"guideline rows + top note sections"| D
+        D --> V --> S --> C
+        C -->|"problems & revisions left (max 2)"| RV --> V
+        C -->|"no problems, or limit reached"| F
+    end
+
+    UI --> G1
     G1 -->|rejected| UI
-    G1 --> AG[AI planning agent<br/>plan, act, check loop]
+    EM -->|"needs_vet: 'call your vet' + safety note"| UI
 
-    AG -->|retrieve| RAG[(Pet-care knowledge base<br/>RAG retriever)]
-    RAG -->|relevant care facts| AG
+    KB[("knowledge/<br/>dogs.md · cats.md · small_pets.md<br/>birds.md · safety.md")] --> R
+    GL[("knowledge/care_guidelines.json<br/>minutes · priority · frequency per species")] --> R
+    D -. "API error / bad JSON" .-> FB["Offline fallback planner"] -.-> V
 
-    AG -->|tool calls| T[PawPal core tools<br/>pawpal_system.py]
-    T --> O[Owner / Pet / Task]
-    T --> S[Scheduler<br/>build_plan, detect_conflicts]
-    S -->|plan, skipped, conflicts| AG
+    F -->|"plan, skipped tasks, open issues,<br/>sources, confidence, trace"| UI
+    UI --> H{{"👤 Human review<br/>owner reads plan + sources<br/>clicks 'Add these tasks'"}}
+    H -->|accepted| O[("Owner / Pet / Task<br/>manual planner tab")]
 
-    AG --> G2{Output guardrails<br/>safety and consistency checks}
-    G2 -->|fails check| AG
-    G2 --> EX[Plan + explanation<br/>with cited sources]
-    EX --> UI
+    AGENT -. "every step" .-> LOG[("logs/pawpal_ai.log<br/>logs/traces/*.json")]
 
-    AG -.-> LOG[(Logs / decision trace)]
-    EVAL[Evaluation harness<br/>pytest + scenario tests] -.->|tests| G1
-    EVAL -.->|tests| AG
-    EVAL -.->|tests| G2
+    subgraph TESTING["Reliability & testing"]
+        T1["pytest: 73 tests<br/>(scripted fake model, no API key)"]
+        T2["evals/run_eval.py<br/>14 scenarios · pass/fail · confidence<br/>RAG on/off · few-shot on/off"]
+        T3["👤 Human evaluation table<br/>(model_card.md)"]
+    end
+    T1 -. tests .-> AGENT
+    T2 -. scores .-> AGENT
+    T3 -. reviews .-> F
